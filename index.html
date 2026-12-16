@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e1014">
+<title>Panobianco | Como usar os aparelhos</title>
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#0e1014;--card:#181b22;--line:#2a2f3a;--txt:#f3f4f7;--mut:#adb4c0;--acc:#f47721;--ok:#3ecf8e;--no:#ff6b6b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:#0e1014;border-bottom:1px solid var(--line)}
+header img{height:30px;display:block;mix-blend-mode:screen}
+.volta{display:flex;align-items:center;gap:8px;color:#1a0d03;background:var(--acc);text-decoration:none;font-weight:800;font-size:17px;border-radius:999px;padding:8px 18px 8px 12px}.volta[hidden]{display:none}
+.sexo{display:grid;margin-top:12px;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.sexo button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px;font-weight:700}.sexo button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+main{max-width:620px;margin:0 auto;padding:16px 16px 40px}
+h1{font-size:26px;line-height:1.15;margin:0;letter-spacing:-.3px}
+h2{font-size:20px;margin:0 0 12px}
+.sub{color:var(--mut);margin:4px 0 0}
+
+/* lista */
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.filtros button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;font-size:15px;font-weight:600}
+.filtros button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1a0d03}
+.lista{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:112px 1fr;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;color:inherit;text-decoration:none}
+.item img,.item>svg{flex:none;width:112px;height:104px;background:#fff1e6;object-fit:cover;display:block}
+.item b{display:block;font-size:17px;line-height:1.2}
+.item span{color:var(--mut);font-size:15px}
+.item em{font-style:normal;color:var(--acc);font-weight:800;font-size:14px}
+.item>div{padding:10px 12px 10px 0}
+
+/* aparelho */
+.topo{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.num{flex:none;background:var(--acc);color:#1a0d03;font-weight:900;font-size:28px;line-height:1;border-radius:14px;padding:12px 13px}
+.player{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.tela{position:relative;aspect-ratio:1/1;max-height:62vh;width:100%;background:#fff1e6}
+.tela svg{position:absolute;inset:0;width:100%;height:100%;background:#fff1e6}
+.barra{height:6px;background:#2a2f3a}.barra i{display:block;height:100%;width:0;background:var(--acc)}
+.fala{padding:14px 16px 4px;min-height:118px}
+.verbo{font-size:30px;font-weight:900;line-height:1.1;color:var(--acc)}
+.fala p{margin:4px 0 0;font-size:18px}
+.ar{color:var(--mut);font-size:16px}
+.botoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 16px 16px}
+.bt{border:1px solid var(--line);background:#222732;border-radius:12px;padding:13px 10px;font-weight:700;font-size:16px}
+.bt.forte{background:var(--acc);border-color:var(--acc);color:#1a0d03}
+.so1{grid-template-columns:1fr}
+section{margin-top:26px}
+.passos{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.passos li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}
+.passos i{font-style:normal;width:40px;height:40px;border-radius:50%;border:2px solid var(--acc);color:var(--acc);font-weight:900;display:grid;place-items:center}
+.passos b{display:block;font-size:18px}.passos span{color:var(--mut)}
+.cf{display:grid;gap:10px}
+.cf div{border-radius:14px;padding:14px 16px;background:var(--card);border:1px solid var(--line)}
+.cf h3{margin:0 0 6px;font-size:17px}.cf .c h3{color:var(--ok)}.cf .e h3{color:var(--no)}
+.cf ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.cf li{padding-left:26px;position:relative}.cf li:before{position:absolute;left:0;font-weight:900}
+.cf .c li:before{content:"✓";color:var(--ok)}.cf .e li:before{content:"✕";color:var(--no)}
+.treino{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px}
+.conta{display:flex;justify-content:space-between;gap:12px}
+.conta b{display:block;white-space:nowrap;font-size:26px;font-weight:900;line-height:1.1}.conta span{color:var(--mut);font-size:15px}
+.bolas{display:flex;gap:10px;margin:16px 0 12px}
+.bolas i{flex:1;height:12px;border-radius:99px;background:#2f3542}.bolas i.f{background:var(--ok)}
+.treino .bt{width:100%}
+.aviso{min-height:24px;margin:10px 0 0;text-align:center;color:var(--mut)}
+.aviso b{color:var(--txt);font-size:22px;font-variant-numeric:tabular-nums}
+.dica{color:var(--mut);margin:12px 0 0}
+.mapa{background:#eceef1;border-radius:18px;padding:16px 10px;display:grid;grid-template-columns:1fr 1fr}
+.mapa.uma{grid-template-columns:1fr}
+.mapa div{text-align:center;color:#4c525c;font-weight:700;font-size:15px}
+.fig{position:relative;width:132px;margin:6px auto 0;aspect-ratio:200/369}
+.fig img{position:absolute;left:0;top:0;width:100%}.fig img.base{filter:grayscale(1)}.fig img.mu{filter:saturate(2.2)}
+.alerta{border:1px solid #6b3a15;background:#24180f;border-radius:14px;padding:14px 16px}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.nav a{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;text-decoration:none;color:inherit;font-weight:700;font-size:15px;line-height:1.25}
+.nav a small{display:block;color:var(--mut);font-weight:500}.nav a:last-child{text-align:right}
+footer{color:#858d9b;font-size:12px;margin-top:28px}
+@media(min-width:560px){.cf{grid-template-columns:1fr 1fr}}
+
+</style>
+</head>
+<body>
+<header><a class="volta" href="?" id="volta"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>Sair</a><img src="logo.png" alt="Panobianco Academia"></header>
+<main id="app"></main>
+
+<script src="figura.js"></script>
+<script>
+/* Cada aparelho:
+   fases: [foto (0 ou 1), VERBO, o que fazer, respiração, segundos] — na ordem em que o aluno faz
+   ajuste: antes de começar · certo / erro · series, reps, descanso (segundos) */
+const SOLTE = 'Solte o ar', PUXE = 'Puxe o ar';
+const APARELHOS = [
+{ n:1, nome:'Leg Press 45°', grupo:'Pernas', sente:'Coxas e bumbum', mus:['quad','glute','ham'],
+  fases:[[0,'Desça devagar','Dobre os joelhos e traga a plataforma até você.',PUXE,3],[1,'Empurre','Estique as pernas, sem travar os joelhos.',SOLTE,2]],
+  ajuste:['Encoste bem as costas e o bumbum no banco.','Pés no meio da plataforma, na largura dos ombros.','Empurre um pouco e solte a trava.'],
+  certo:['Desça até o joelho dobrar como numa cadeira (90°).','Joelho apontando para a ponta do pé.'], erro:['Tirar o bumbum do banco.','Travar os joelhos quando estica.'],
+  fim:'No final, feche a trava antes de sair.', series:3, reps:'10 a 12', descanso:90 },
+{ n:2, nome:'Cadeira Extensora', grupo:'Pernas', sente:'Frente da coxa', mus:['quad'],
+  fases:[[1,'Estique as pernas','Levante o rolo até as pernas ficarem quase retas.',SOLTE,2],[0,'Desça devagar','Volte segurando o peso.',PUXE,3]],
+  ajuste:['Ajuste o encosto: o joelho fica na linha do eixo da máquina.','O rolo fica logo acima do pé.'],
+  certo:['Segure nas alças.','Suba em 1 segundo e desça em 2.'], erro:['Deixar o peso bater embaixo.','Levantar o bumbum do banco.'],
+  series:3, reps:'12 a 15', descanso:60 },
+{ n:3, nome:'Mesa Flexora', grupo:'Pernas', sente:'Parte de trás da coxa', mus:['ham'],
+  fases:[[1,'Dobre os joelhos','Puxe o rolo em direção ao bumbum.',SOLTE,2],[0,'Volte devagar','Estique quase tudo, segurando o peso.',PUXE,3]],
+  ajuste:['Deite de barriga para baixo, com os joelhos logo depois da ponta do banco.','O rolo fica acima do calcanhar.'],
+  certo:['Quadril sempre colado no banco.','Segure firme nas alças da frente.'], erro:['Dar tranco para subir o peso.','Levantar o quadril.'],
+  series:3, reps:'10 a 12', descanso:60 },
+{ n:4, nome:'Puxador Frente (Pulldown)', grupo:'Costas', sente:'Costas e frente do braço', mus:['back','biceps'],
+  fases:[[1,'Puxe a barra','Traga até o peito, com os cotovelos para baixo.',SOLTE,2],[0,'Volte devagar','Deixe a barra subir até esticar os braços.',PUXE,3]],
+  ajuste:['Ajuste o apoio para prender bem as coxas.','Segure a barra mais aberta que os ombros.'],
+  certo:['Peito aberto, corpo um pouquinho para trás.','Pense em levar o cotovelo até o bolso.'], erro:['Puxar a barra atrás da cabeça.','Balançar o corpo.'],
+  series:3, reps:'10 a 12', descanso:60 },
+{ n:5, nome:'Supino Máquina', grupo:'Peito', sente:'Peito e parte de trás do braço', mus:['chest','triceps','delt'],
+  fases:[[1,'Empurre','Leve as pegadas para a frente até quase esticar os braços.',SOLTE,2],[0,'Volte devagar','Até sentir o peito alongar.',PUXE,3]],
+  ajuste:['Ajuste o banco: as pegadas ficam na altura do meio do peito.','Costas no encosto e pés no chão.'],
+  certo:['Ombros para baixo, longe das orelhas.','Costas sempre encostadas.'], erro:['Desencostar as costas para empurrar.','Encolher os ombros.'],
+  series:3, reps:'10 a 12', descanso:60 },
+{ n:6, nome:'Remada Sentada (Máquina)', grupo:'Costas', sente:'Meio das costas e frente do braço', mus:['back','biceps','delt'],
+  fases:[[1,'Puxe','Leve os cotovelos para trás e aperte as costas.',SOLTE,2],[0,'Volte devagar','Até esticar os braços.',PUXE,3]],
+  ajuste:['Encoste o peito no apoio.','Ajuste para alcançar as pegadas com os braços esticados.'],
+  certo:['Peito sempre no apoio.','Segure 1 segundo com as costas apertadas.'], erro:['Encolher os ombros.','Jogar o corpo para trás.'],
+  series:3, reps:'10 a 12', descanso:60 },
+{ n:7, nome:'Desenvolvimento Máquina', grupo:'Ombros e braços', sente:'Ombros', mus:['delt','triceps'],
+  fases:[[1,'Empurre para cima','Até quase esticar os braços.',SOLTE,2],[0,'Desça devagar','Até a altura das orelhas.',PUXE,3]],
+  ajuste:['Ajuste o banco: as pegadas ficam na altura dos ombros.','Costas bem apoiadas no encosto.'],
+  certo:['Barriga firme.','Cabeça reta, olhando para a frente.'], erro:['Entortar as costas para subir o peso.','Travar os cotovelos lá em cima.'],
+  series:3, reps:'10 a 12', descanso:60 },
+{ n:8, nome:'Voador (Peck Deck)', grupo:'Peito', sente:'Peito', mus:['chest'],
+  fases:[[1,'Feche os braços','Junte as mãos na frente, como num abraço.',SOLTE,2],[0,'Abra devagar','Até sentir o peito alongar.',PUXE,3]],
+  ajuste:['Ajuste o banco: os braços ficam na altura dos ombros.','Costas apoiadas, segure as pegadas.'],
+  certo:['Cotovelo um pouco dobrado o tempo todo.','Aperte o peito quando as mãos se juntam.'], erro:['Deixar os braços irem muito para trás.','Soltar o peso de uma vez.'],
+  series:3, reps:'12 a 15', descanso:60 },
+{ n:9, nome:'Agachamento no Smith', grupo:'Pernas', sente:'Coxas e bumbum', mus:['quad','glute','ham'],
+  fases:[[1,'Desça','Leve o bumbum para trás, como se fosse sentar.',PUXE,3],[0,'Suba','Empurre o chão com o pé inteiro.',SOLTE,2]],
+  ajuste:['Barra no alto das costas, nunca no pescoço.','Pés na largura dos ombros, um pouco à frente da barra.','Gire a barra para soltar a trava.'],
+  certo:['Costas retas e peito aberto.','Calcanhar sempre no chão.'], erro:['Deixar os joelhos caírem para dentro.','Curvar as costas.'],
+  fim:'No final, gire a barra e trave antes de sair.', series:3, reps:'8 a 12', descanso:90 },
+{ n:10, nome:'Cadeira Abdutora', grupo:'Pernas', sente:'Lateral do bumbum', mus:['abd','glute'],
+  fases:[[1,'Abra as pernas','Empurre as almofadas para fora.',SOLTE,2],[0,'Feche devagar','Sem deixar o peso bater.',PUXE,3]],
+  ajuste:['Sente com as costas apoiadas.','As almofadas ficam do lado de fora dos joelhos.'],
+  certo:['Segure nas alças laterais.','Pare 1 segundo com as pernas abertas.'], erro:['Balançar o corpo.','Fechar de uma vez.'],
+  series:3, reps:'15 a 20', descanso:60 },
+{ n:11, nome:'Esteira', grupo:'Cardio', sente:'Coração, pernas e bumbum', mus:['quad','ham','glute','calf'], cardio:'20 a 40 min',
+  fases:[[0,'Comece andando','3 a 5 minutos devagar, para aquecer.','',4],[1,'Aumente aos poucos','Até um ritmo em que você ainda consegue conversar.','',4],[0,'Diminua no final','2 a 3 minutos devagar antes de parar.','',4]],
+  ajuste:['Suba com a esteira parada.','Prenda a chave de segurança na roupa.'],
+  certo:['Olhe para a frente.','Pise primeiro com o calcanhar ao caminhar.'], erro:['Ficar pendurado no apoio.','Descer com a esteira andando.'] },
+{ n:12, nome:'Bicicleta Ergométrica', grupo:'Cardio', sente:'Coração, coxas e bumbum', mus:['quad','glute','calf'], cardio:'20 a 40 min',
+  fases:[[0,'Comece leve','3 minutos com pouca carga, para aquecer.','',4],[1,'Mantenha o ritmo','Cansando, mas conseguindo conversar.','',4],[0,'Termine leve','3 minutos com pouca carga.','',4]],
+  ajuste:['Ajuste o banco: com o pedal embaixo, o joelho fica quase esticado.','Segure no guidão.'],
+  certo:['Costas retas.','Cotovelos soltos, um pouco dobrados.'], erro:['Banco muito baixo: força o joelho.','Carga tão pesada que o corpo balança.'] },
+{ n:13, nome:'Rosca Scott (Máquina)', grupo:'Ombros e braços', sente:'Frente do braço (bíceps)', mus:['biceps'],
+  fases:[[1,'Dobre os braços','Traga a barra em direção ao rosto.',SOLTE,2],[0,'Desça devagar','Até quase esticar os braços.',PUXE,3]],
+  ajuste:['Ajuste o banco: as axilas encostam no topo do apoio.','Apoie os braços inteiros e segure a barra.'],
+  certo:['Braços sempre no apoio.','Desça mais devagar do que sobe.'], erro:['Esticar o cotovelo até travar.','Levantar o corpo para ajudar.'],
+  series:3, reps:'10 a 12', descanso:60 },
+{ n:14, nome:'Tríceps no Pulley', grupo:'Ombros e braços', sente:'Parte de trás do braço (tríceps)', mus:['triceps'],
+  fases:[[1,'Empurre para baixo','Até esticar os braços.',SOLTE,2],[0,'Suba devagar','Até o antebraço passar um pouco da linha do cotovelo.',PUXE,3]],
+  ajuste:['Fique de frente para o aparelho, pés na largura do quadril.','Segure a barra com os cotovelos colados no corpo.'],
+  certo:['Só o antebraço se mexe.','Barriga firme.'], erro:['Abrir os cotovelos.','Jogar o peso do corpo na barra.'],
+  series:3, reps:'12 a 15', descanso:60 },
+{ n:15, nome:"Cadeira Adutora", grupo:"Pernas", sente:"Parte de dentro da coxa", mus:[],
+  fases:[[1,"Feche as pernas","Aperte as almofadas uma contra a outra.",SOLTE,2],[0,"Abra devagar","Segurando o peso.",PUXE,3]],
+  ajuste:["Sente com as costas apoiadas.", "As almofadas ficam do lado de dentro dos joelhos."],
+  certo:["Segure nas alças laterais.", "Aperte 1 segundo quando fechar."], erro:["Abrir mais do que seu corpo aguenta.", "Deixar o peso bater."],
+  series:3, reps:"12 a 15", descanso:60 },
+{ n:16, nome:"Cadeira Flexora", grupo:"Pernas", sente:"Parte de trás da coxa", mus:["ham"],
+  fases:[[1,"Dobre os joelhos","Puxe o rolo para baixo e para trás.",SOLTE,2],[0,"Volte devagar","Até quase esticar as pernas.",PUXE,3]],
+  ajuste:["Ajuste o encosto: o joelho fica na linha do eixo da máquina.", "Prenda a almofada em cima das coxas."],
+  certo:["Costas sempre no encosto.", "Segure nas alças."], erro:["Levantar o bumbum do banco.", "Soltar o peso de uma vez."],
+  series:3, reps:"10 a 12", descanso:60 },
+{ n:17, nome:"Agachamento Hack", grupo:"Pernas", sente:"Frente da coxa e bumbum", mus:["quad", "glute"],
+  fases:[[1,"Desça","Dobre os joelhos como se fosse sentar.",PUXE,3],[0,"Suba","Empurre a plataforma com o pé inteiro.",SOLTE,2]],
+  ajuste:["Encoste bem as costas e os ombros nas almofadas.", "Pés na largura dos ombros.", "Solte a trava de segurança."],
+  certo:["Joelho apontando para a ponta do pé.", "Costas sempre coladas no encosto."], erro:["Tirar o calcanhar da plataforma.", "Travar os joelhos lá em cima."],
+  fim:"No final, feche a trava antes de sair.", series:3, reps:"8 a 12", descanso:90 },
+{ n:18, nome:"Panturrilha Sentado", grupo:"Pernas", sente:"Panturrilha (batata da perna)", mus:["calf"],
+  fases:[[1,"Suba os calcanhares","Fique na ponta dos pés.",SOLTE,2],[0,"Desça devagar","Até sentir a panturrilha alongar.",PUXE,3]],
+  ajuste:["Só a ponta dos pés fica no apoio.", "Encaixe a almofada em cima das coxas.", "Solte a trava."],
+  certo:["Pare 1 segundo lá em cima.", "Use todo o movimento."], erro:["Fazer pulinhos rápidos.", "Subir só um pouquinho."],
+  fim:"No final, feche a trava antes de sair.", series:3, reps:"12 a 15", descanso:60 },
+{ n:19, nome:"Panturrilha em Pé", grupo:"Pernas", sente:"Panturrilha (batata da perna)", mus:["calf"],
+  fases:[[1,"Suba os calcanhares","Fique na ponta dos pés.",SOLTE,2],[0,"Desça devagar","Até sentir a panturrilha alongar.",PUXE,3]],
+  ajuste:["Encaixe os ombros embaixo das almofadas.", "Só a ponta dos pés fica no degrau."],
+  certo:["Corpo reto e barriga firme.", "Pare 1 segundo lá em cima."], erro:["Dobrar os joelhos para ajudar.", "Fazer pulinhos rápidos."],
+  series:3, reps:"12 a 15", descanso:60 },
+{ n:20, nome:"Elevação Pélvica (Máquina)", grupo:"Pernas", sente:"Bumbum", mus:["glute", "ham"],
+  fases:[[1,"Suba o quadril","Empurre com os calcanhares e aperte o bumbum.",SOLTE,2],[0,"Desça devagar","Sem encostar o peso embaixo.",PUXE,3]],
+  ajuste:["Apoie as costas no encosto.", "A almofada fica na dobra do quadril, nunca na barriga.", "Pés inteiros na plataforma."],
+  certo:["Pare 1 segundo lá em cima.", "Queixo um pouco para baixo."], erro:["Entortar a lombar no final.", "Empurrar com a ponta dos pés."],
+  series:3, reps:"10 a 12", descanso:90 },
+{ n:21, nome:"Glúteo no Cabo", grupo:"Pernas", sente:"Bumbum", mus:["glute"],
+  fases:[[1,"Leve a perna para trás","Aperte o bumbum.",SOLTE,2],[0,"Volte devagar","Sem deixar o cabo puxar sua perna.",PUXE,3]],
+  ajuste:["Prenda a caneleira do cabo no tornozelo.", "Segure no aparelho e incline um pouco o corpo."],
+  certo:["Movimento só da perna.", "Faça uma perna e depois a outra."], erro:["Entortar as costas para subir mais.", "Balançar a perna."],
+  fim:"Repita tudo com a outra perna.", series:3, reps:"12 a 15", descanso:60 },
+{ n:22, nome:"Remada Baixa", grupo:"Costas", sente:"Meio das costas e frente do braço", mus:["back", "biceps"],
+  fases:[[1,"Puxe até a barriga","Cotovelos para trás, perto do corpo.",SOLTE,2],[0,"Volte devagar","Até esticar os braços.",PUXE,3]],
+  ajuste:["Pés no apoio e joelhos um pouco dobrados.", "Sente com as costas retas e segure a pegada."],
+  certo:["Peito aberto.", "Aperte as costas por 1 segundo."], erro:["Balançar o corpo para puxar.", "Curvar as costas."],
+  series:3, reps:"10 a 12", descanso:60 },
+{ n:23, nome:"Puxador Triângulo", grupo:"Costas", sente:"Costas e frente do braço", mus:["back", "biceps"],
+  fases:[[1,"Puxe até o peito","Leve os cotovelos para baixo.",SOLTE,2],[0,"Volte devagar","Até esticar os braços.",PUXE,3]],
+  ajuste:["Ajuste o apoio para prender bem as coxas.", "Segure o triângulo com as duas mãos."],
+  certo:["Peito aberto, corpo um pouquinho para trás.", "Ombros longe das orelhas."], erro:["Jogar o corpo para trás.", "Soltar o peso de uma vez."],
+  series:3, reps:"10 a 12", descanso:60 },
+{ n:24, nome:"Pulldown com Braço Reto", grupo:"Costas", sente:"Lateral das costas", mus:["back"],
+  fases:[[1,"Leve a barra para baixo","Até perto das coxas, com os braços quase retos.",SOLTE,2],[0,"Suba devagar","Até a altura dos ombros.",PUXE,3]],
+  ajuste:["Fique em pé, de frente para o cabo alto.", "Segure a barra com os braços esticados."],
+  certo:["Cotovelo um pouco dobrado e parado.", "Barriga firme."], erro:["Dobrar os cotovelos para puxar.", "Balançar o corpo."],
+  series:3, reps:"12 a 15", descanso:60 },
+{ n:25, nome:"Barra Fixa com Ajuda (Graviton)", grupo:"Costas", sente:"Costas e frente do braço", mus:["back", "biceps"],
+  fases:[[1,"Suba","Puxe até o queixo chegar na altura das mãos.",SOLTE,2],[0,"Desça devagar","Até esticar os braços.",PUXE,3]],
+  ajuste:["Nesta máquina, mais peso = mais ajuda = mais fácil.", "Segure as pegadas e apoie os joelhos com cuidado."],
+  certo:["Peito aberto.", "Desça controlando."], erro:["Sair da máquina soltando o apoio de uma vez.", "Balançar as pernas."],
+  fim:"Para sair, volte primeiro um pé no degrau e depois o outro.", series:3, reps:"6 a 10", descanso:90 },
+{ n:26, nome:"Extensão Lombar (Máquina)", grupo:"Barriga e lombar", sente:"Parte de baixo das costas", mus:[],
+  fases:[[1,"Leve o corpo para trás","Empurre a almofada com as costas.",SOLTE,2],[0,"Volte devagar","Inclinando para a frente com controle.",PUXE,3]],
+  ajuste:["Encoste o quadril no fundo do banco.", "A almofada fica na parte de cima das costas."],
+  certo:["Movimento lento, sem tranco.", "Comece bem leve."], erro:["Jogar o corpo com força para trás.", "Continuar se sentir dor na coluna."],
+  series:3, reps:"12 a 15", descanso:60 },
+{ n:27, nome:"Supino no Smith", grupo:"Peito", sente:"Peito e parte de trás do braço", mus:["chest", "triceps", "delt"],
+  fases:[[1,"Desça devagar","Traga a barra até perto do meio do peito.",PUXE,3],[0,"Empurre","Até quase esticar os braços.",SOLTE,2]],
+  ajuste:["Deite com os olhos na direção da barra e os pés no chão.", "Segure a barra um pouco mais aberta que os ombros.", "Gire a barra para soltar a trava."],
+  certo:["Costas e bumbum no banco.", "Punho reto."], erro:["Bater a barra no peito.", "Descer a barra na direção do pescoço."],
+  fim:"No final, gire a barra e trave antes de soltar.", series:3, reps:"8 a 12", descanso:90 },
+{ n:28, nome:"Crucifixo no Cabo (Crossover)", grupo:"Peito", sente:"Peito", mus:["chest"],
+  fases:[[1,"Feche os braços","Junte as mãos na frente, como num abraço.",SOLTE,2],[0,"Abra devagar","Até sentir o peito alongar.",PUXE,3]],
+  ajuste:["Fique no meio das duas torres, com uma pegada em cada mão.", "Barriga firme e pés bem apoiados."],
+  certo:["Cotovelo um pouco dobrado o tempo todo.", "Aperte o peito quando as mãos se juntam."], erro:["Deixar o cabo puxar os braços para trás.", "Balançar o corpo."],
+  series:3, reps:"12 a 15", descanso:60 },
+{ n:29, nome:"Crucifixo Inverso (Máquina)", grupo:"Ombros e braços", sente:"Parte de trás do ombro", mus:["trap"],
+  fases:[[1,"Abra os braços","Leve as mãos para trás, em arco.",SOLTE,2],[0,"Volte devagar","Até as mãos ficarem na frente.",PUXE,3]],
+  ajuste:["Sente de frente para a máquina, com o peito no apoio.", "Ajuste o banco: as pegadas ficam na altura dos ombros."],
+  certo:["Cotovelo um pouco dobrado.", "Ombros longe das orelhas."], erro:["Desencostar o peito do apoio.", "Usar peso demais e dar tranco."],
+  series:3, reps:"12 a 15", descanso:60 },
+{ n:30, nome:"Elevação Lateral (Máquina)", grupo:"Ombros e braços", sente:"Lateral do ombro", mus:["delt"],
+  fases:[[1,"Suba os braços","Até a altura dos ombros.",SOLTE,2],[0,"Desça devagar","Segurando o peso.",PUXE,3]],
+  ajuste:["Sente com as costas apoiadas.", "Ajuste o banco: o ombro fica na linha do eixo da máquina."],
+  certo:["Ombros longe das orelhas.", "Pare 1 segundo lá em cima."], erro:["Subir acima da altura dos ombros.", "Dar tranco."],
+  series:3, reps:"12 a 15", descanso:60 },
+{ n:31, nome:"Elevação Lateral no Cabo", grupo:"Ombros e braços", sente:"Lateral do ombro", mus:["delt"],
+  fases:[[1,"Suba o braço","De lado, até a altura do ombro.",SOLTE,2],[0,"Desça devagar","Segurando o cabo.",PUXE,3]],
+  ajuste:["Fique de lado para o cabo baixo.", "Segure a pegada com a mão mais longe do aparelho."],
+  certo:["Cotovelo um pouco dobrado.", "Corpo parado."], erro:["Balançar o corpo para subir.", "Encolher o ombro."],
+  fim:"Repita tudo com o outro braço.", series:3, reps:"12 a 15", descanso:60 },
+{ n:32, nome:"Face Pull (Puxada no Rosto)", grupo:"Ombros e braços", sente:"Parte de trás do ombro e alto das costas", mus:["trap"],
+  fases:[[1,"Puxe até o rosto","Abra a corda, com os cotovelos altos.",SOLTE,2],[0,"Volte devagar","Até esticar os braços.",PUXE,3]],
+  ajuste:["Coloque a corda no cabo, na altura do rosto ou um pouco acima.", "Dê um passo para trás, com os braços esticados."],
+  certo:["Peito aberto.", "Aperte as costas por 1 segundo."], erro:["Jogar o corpo para trás.", "Usar peso demais."],
+  series:3, reps:"12 a 15", descanso:60 },
+{ n:33, nome:"Rosca Direta no Cabo", grupo:"Ombros e braços", sente:"Frente do braço (bíceps)", mus:["biceps"],
+  fases:[[1,"Dobre os braços","Traga a barra até perto dos ombros.",SOLTE,2],[0,"Desça devagar","Até quase esticar os braços.",PUXE,3]],
+  ajuste:["Fique em pé, de frente para o cabo baixo.", "Segure a barra com a palma da mão para cima."],
+  certo:["Cotovelos colados no corpo.", "Barriga firme."], erro:["Balançar o corpo.", "Levar os cotovelos para a frente."],
+  series:3, reps:"10 a 12", descanso:60 },
+{ n:34, nome:"Rosca Martelo na Corda", grupo:"Ombros e braços", sente:"Frente do braço e antebraço", mus:["biceps"],
+  fases:[[1,"Dobre os braços","Polegares para cima, até perto dos ombros.",SOLTE,2],[0,"Desça devagar","Até quase esticar os braços.",PUXE,3]],
+  ajuste:["Coloque a corda no cabo baixo.", "Segure uma ponta em cada mão, com uma palma virada para a outra."],
+  certo:["Cotovelos colados no corpo.", "Punho reto."], erro:["Balançar o corpo.", "Soltar o peso de uma vez."],
+  series:3, reps:"10 a 12", descanso:60 },
+{ n:35, nome:"Rosca Bíceps (Máquina)", grupo:"Ombros e braços", sente:"Frente do braço (bíceps)", mus:["biceps"],
+  fases:[[1,"Dobre os braços","Traga as pegadas em direção aos ombros.",SOLTE,2],[0,"Desça devagar","Até quase esticar os braços.",PUXE,3]],
+  ajuste:["Ajuste o banco: os braços ficam inteiros no apoio.", "Cotovelo na linha do eixo da máquina."],
+  certo:["Braços sempre no apoio.", "Aperte 1 segundo lá em cima."], erro:["Levantar o corpo para ajudar.", "Esticar o cotovelo até travar."],
+  series:3, reps:"10 a 12", descanso:60 },
+{ n:36, nome:"Tríceps Francês na Corda", grupo:"Ombros e braços", sente:"Parte de trás do braço (tríceps)", mus:["triceps"],
+  fases:[[1,"Estique os braços","Leve a corda para a frente e para cima.",SOLTE,2],[0,"Volte devagar","Dobre os cotovelos, com a corda atrás da cabeça.",PUXE,3]],
+  ajuste:["Fique de costas para o cabo, com a corda atrás da cabeça.", "Um pé na frente do outro para ter firmeza."],
+  certo:["Cotovelos apontando para a frente.", "Barriga firme."], erro:["Abrir os cotovelos.", "Entortar as costas."],
+  series:3, reps:"12 a 15", descanso:60 },
+{ n:37, nome:"Mergulho Sentado (Máquina)", grupo:"Ombros e braços", sente:"Parte de trás do braço (tríceps)", mus:["triceps", "chest"],
+  fases:[[1,"Empurre para baixo","Até quase esticar os braços.",SOLTE,2],[0,"Suba devagar","Até o cotovelo dobrar em 90°.",PUXE,3]],
+  ajuste:["Sente com as costas no encosto.", "Segure as pegadas ao lado do corpo."],
+  certo:["Peito aberto, ombros para baixo.", "Cotovelos para trás, perto do corpo."], erro:["Encolher os ombros.", "Jogar o corpo para a frente."],
+  series:3, reps:"10 a 12", descanso:60 },
+{ n:38, nome:"Abdominal (Máquina)", grupo:"Barriga e lombar", sente:"Barriga", mus:["abs"],
+  fases:[[1,"Dobre o corpo","Leve o peito em direção às coxas.",SOLTE,2],[0,"Volte devagar","Sem deixar o peso bater.",PUXE,3]],
+  ajuste:["Sente com as costas apoiadas.", "Segure as pegadas ao lado da cabeça."],
+  certo:["Faça força com a barriga.", "Solte todo o ar quando dobrar."], erro:["Puxar com os braços.", "Fazer rápido demais."],
+  series:3, reps:"12 a 15", descanso:60 },
+{ n:39, nome:"Abdominal na Corda", grupo:"Barriga e lombar", sente:"Barriga", mus:["abs"],
+  fases:[[1,"Dobre o corpo","Leve os cotovelos em direção às coxas.",SOLTE,2],[0,"Suba devagar","Segurando o peso com a barriga.",PUXE,3]],
+  ajuste:["Coloque a corda no cabo alto e ajoelhe de frente.", "Segure a corda ao lado da cabeça."],
+  certo:["Quadril parado: só o tronco dobra.", "Solte o ar quando dobrar."], erro:["Puxar com os braços.", "Sentar em cima dos pés."],
+  series:3, reps:"12 a 15", descanso:60 },
+{ n:40, nome:"Elíptico (Transport)", grupo:'Cardio', sente:"Coração, pernas e braços", mus:["quad", "glute", "calf"], cardio:'15 a 30 min',
+  fases:[[0, "Comece leve", "3 minutos devagar, para aquecer.", "", 4], [1, "Mantenha o ritmo", "Cansando, mas conseguindo conversar.", "", 4], [0, "Termine leve", "3 minutos devagar antes de parar.", "", 4]],
+  ajuste:["Segure no apoio fixo para subir.", "Um pé em cada pedal, com o pé inteiro apoiado."],
+  certo:["Costas retas.", "Empurre e puxe com os braços também."], erro:["Ficar só na ponta dos pés.", "Descer com o aparelho em movimento."] },
+{ n:41, nome:"Escada (Simulador)", grupo:'Cardio', sente:"Coração, coxas e bumbum", mus:["quad", "glute", "calf"], cardio:'15 a 30 min',
+  fases:[[0, "Comece devagar", "3 minutos na velocidade mais baixa.", "", 4], [1, "Mantenha o ritmo", "Cansando, mas conseguindo conversar.", "", 4], [0, "Diminua no final", "2 a 3 minutos devagar antes de parar.", "", 4]],
+  ajuste:["Suba com a escada parada, segurando no apoio.", "Comece na velocidade mais baixa."],
+  certo:["Pise com o pé inteiro no degrau.", "Costas retas."], erro:["Jogar o peso do corpo nos braços.", "Descer com a escada andando."] },
+{ n:42, nome:"Remo (Aparelho)", grupo:'Cardio', sente:"Coração, costas e pernas", mus:["back", "quad", "glute", "biceps"], cardio:'15 a 30 min',
+  fases:[[1, "Empurre com as pernas e puxe", "Primeiro as pernas, depois puxe até a barriga.", "Solte o ar", 2], [0, "Volte devagar", "Primeiro estique os braços, depois dobre os joelhos.", "Puxe o ar", 3]],
+  ajuste:["Prenda bem os pés nas tiras.", "Segure a pegada com as costas retas."],
+  certo:["A força vem mais das pernas.", "Peito aberto."], erro:["Curvar as costas.", "Puxar só com os braços."] },
+];
+const DESENHO = { quad:{frente:[10]}, ham:{costas:[11]}, glute:{costas:[8]}, abd:{costas:[8]}, calf:{costas:[7,15]}, biceps:{frente:[1,13]}, triceps:{costas:[5]}, delt:{frente:[2]}, chest:{frente:[4]}, back:{costas:[12,9]}, trap:{costas:[9]}, abs:{frente:[6]} };
+let sexo = 'm'; try { sexo = localStorage.getItem('guia_sexo') || 'm'; } catch (e) {}
+const ela = () => sexo === 'f';
+/* os dois são desenho nosso, feito em figura.js, que se mexe de verdade */
+const cenaDe = (a, t, k) => desenhar(a.n, CICLO[a.n] ? t + .08 : t, k, !ela());
+const mini = a => `<svg viewBox="0 0 512 512" aria-hidden="true">${cenaDe(a, 0, 0)}</svg>`;
+const escolha = () => `<div class="sexo" role="group" aria-label="Ver os exercícios com">${[['m', 'Homem'], ['f', 'Mulher']].map(([v, t]) => `<button data-s="${v}" aria-pressed="${sexo === v}">${t}</button>`).join('')}</div>`;
+const ligaEscolha = refaz => document.querySelectorAll('.sexo button').forEach(b => b.onclick = () => { sexo = b.dataset.s; try { localStorage.setItem('guia_sexo', sexo); } catch (e) {} refaz(); });
+
+const $ = s => document.querySelector(s), app = $('#app'), p2 = n => String(n).padStart(2, '0');
+const pedido = new URLSearchParams(location.search).get('m') || (location.hash.match(/\d+/) || [])[0];
+const ap = APARELHOS.find(a => a.n === +pedido);
+ap ? telaAparelho(ap) : telaLista();
+
+function telaLista() {
+  $('#volta').hidden = true;
+  const grupos = ['Todos', ...new Set(APARELHOS.map(a => a.grupo))];
+  app.innerHTML = `<h1>Como usar os aparelhos</h1>
+    <p class="sub">${pedido ? 'Não achei esse aparelho. Escolha na lista:' : 'Aponte a câmera para o QR code do aparelho ou escolha aqui.'}</p>
+    ${escolha()}<div class="filtros">${grupos.map((g, i) => `<button aria-pressed="${!i}">${g}</button>`).join('')}</div><div class="lista"></div>`;
+  const mostra = g => $('.lista').innerHTML = APARELHOS.filter(a => g === 'Todos' || a.grupo === g).map(a =>
+    `<a class="item" href="?m=${a.n}">${mini(a)}<div><em>Nº ${p2(a.n)}</em><b>${a.nome}</b><span>${a.sente}</span></div></a>`).join('');
+  document.querySelectorAll('.filtros button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.filtros button').forEach(x => x.setAttribute('aria-pressed', x === b)); mostra(b.textContent); });
+  mostra('Todos'); ligaEscolha(telaLista);
+}
+
+function telaAparelho(a) {
+  document.title = `${p2(a.n)} · ${a.nome} | Panobianco`;
+  const i = APARELHOS.indexOf(a), ant = APARELHOS[i - 1], prox = APARELHOS[i + 1];
+  const li = l => l.map(x => `<li>${x}</li>`).join('');
+  const vistas = ['frente', 'costas'].map(v => [v, [...new Set(a.mus.flatMap(m => (DESENHO[m] || {})[v] || []))]]).filter(x => x[1].length);
+  const voz = 'speechSynthesis' in window;
+  app.innerHTML = `
+  <div class="topo"><div class="num">${p2(a.n)}</div><div><h1>${a.nome}</h1><p class="sub">Trabalha: ${a.sente.toLowerCase()}</p></div></div>
+  ${escolha()}
+  <div class="player"><div class="tela"><svg viewBox="0 0 512 512" role="img" aria-label="${ela() ? 'Mulher' : 'Homem'} fazendo ${a.nome}"></svg></div>
+    <div class="barra"><i></i></div>
+    <div class="fala"><div class="verbo"></div><p class="oque"></p><p class="ar"></p></div>
+    <div class="botoes ${voz ? '' : 'so1'}"><button class="bt" id="pausa">Pausar</button>${voz ? '<button class="bt" id="ouvir">Ouvir</button>' : ''}</div></div>
+
+  <section><h2>Antes de começar</h2><ol class="passos">${a.ajuste.map((x, k) => `<li><i>${k + 1}</i><div style="padding-top:7px">${x}</div></li>`).join('')}</ol></section>
+  <section><h2>${a.cardio ? 'Como fazer' : 'O movimento'}</h2><ol class="passos">${a.fases.map((f, k) => `<li><i>${a.ajuste.length + k + 1}</i><div><b>${f[1]}</b><span>${f[2]}${f[3] ? ' ' + f[3] + '.' : ''}</span></div></li>`).join('')}</ol>${a.fim ? `<p class="dica">${a.fim}</p>` : ''}</section>
+  <section><h2>Preste atenção</h2><div class="cf"><div class="c"><h3>Faça assim</h3><ul>${li(a.certo)}</ul></div><div class="e"><h3>Não faça</h3><ul>${li(a.erro)}</ul></div></div></section>
+  <section><h2>Quanto fazer</h2><div class="treino">${a.cardio
+    ? `<div class="conta"><div><b>${a.cardio}</b><span>no total</span></div></div><p class="dica">Está começando? Faça 10 a 15 minutos e aumente aos poucos.</p>`
+    : `<div class="conta"><div><b>${a.series}</b><span>séries</span></div><div><b>${a.reps}</b><span>repetições</span></div><div><b>${a.descanso} s</b><span>de descanso</span></div></div>
+       <div class="bolas">${'<i></i>'.repeat(a.series)}</div><button class="bt forte" id="serie">Terminei a 1ª série</button><p class="aviso" id="aviso" aria-live="polite"></p>
+       <p class="dica">Peso certo: as últimas repetições ficam difíceis, mas o movimento continua bonito. Na dúvida, comece leve.</p>`}</div></section>
+  ${vistas.length ? `<section><h2>Onde você vai sentir</h2><div class="mapa ${vistas.length < 2 ? 'uma' : ''}">${vistas.map(([v, ids]) => `<div>${v === 'frente' ? 'De frente' : 'De costas'}<div class="fig"><img class="base" src="musculos/${v}.svg" alt="">${ids.map(x => `<img class="mu" src="musculos/m${x}.svg" alt="">`).join('')}</div></div>`).join('')}</div></section>` : ''}
+  <section class="alerta"><b>Sentiu dor, tontura ou ficou na dúvida?</b><br>Pare e chame um professor.</section>
+  <nav class="nav">${ant ? `<a href="?m=${ant.n}"><small>Anterior</small>${ant.nome}</a>` : '<span></span>'}${prox ? `<a href="?m=${prox.n}"><small>Próximo</small>${prox.nome}</a>` : '<span></span>'}</nav>
+  <footer>Desenho dos músculos: Wikimedia Commons / wger (CC BY-SA).</footer>`;
+
+  ligaEscolha(() => telaAparelho(a));
+
+  /* figura + legenda andam juntas */
+  const bar = $('.barra i'), bp = $('#pausa');
+  const svg = $('.tela svg'), giro = CICLO[a.n]; let pos = giro ? 0 : 1 - a.fases[0][0], de = pos, vel = giro && giro[0];
+  const desenha = () => { svg.innerHTML = cenaDe(a, pos, a.fases[f][0]); };
+  let f = 0, t = 0, andando = !matchMedia('(prefers-reduced-motion:reduce)').matches, antes = performance.now();
+  const fase = () => { de = pos; const [, verbo, oque, ar] = a.fases[f]; $('.verbo').textContent = verbo; $('.oque').textContent = oque; $('.ar').textContent = ar; };
+  const pinta = () => bp.textContent = andando ? 'Pausar' : 'Ver movimento';
+  bp.onclick = () => { andando = !andando; pinta(); };
+  $('.tela').onclick = () => { f = (f + 1) % a.fases.length; t = 0; fase(); if (!andando && !giro) pos = a.fases[f][0]; desenha(); };
+  fase(); if (!andando && !giro) pos = a.fases[0][0]; desenha(); pinta();
+  const vez = telaAparelho.vez = {};
+  (function anda(agora) {
+    if (telaAparelho.vez !== vez) return;
+    const d = Math.min((agora - antes) / 1000, .1) || 0; antes = agora;
+    if (andando) { t += d; const total = a.fases[f][4] + 1; if (t >= total) { t = 0; f = (f + 1) % a.fases.length; fase(); } bar.style.width = t / total * 100 + '%';
+      { if (giro) { vel += (giro[a.fases[f][0]] - vel) * Math.min(1, d * 2); pos = (pos + d / vel) % 1; } else { const x = Math.min(1, t / a.fases[f][4]), e = x * x * (3 - 2 * x); pos = de + (a.fases[f][0] - de) * e; } desenha(); } }
+    requestAnimationFrame(anda);
+  })(antes);
+
+  /* leitura em voz alta, com a voz do próprio celular */
+  if (voz) {
+    const bo = $('#ouvir'), sy = speechSynthesis, para = () => bo.textContent = 'Ouvir';
+    sy.cancel(); addEventListener('pagehide', () => sy.cancel());
+    bo.onclick = () => {
+      if (sy.speaking) { sy.cancel(); return para(); }
+      const partes = [a.nome + '.', 'Antes de começar.', ...a.ajuste, a.cardio ? 'Como fazer.' : 'O movimento.', ...a.fases.map(x => `${x[1]}. ${x[2]} ${x[3]}`), a.fim || '', 'Não faça:', ...a.erro,
+        a.cardio ? `Faça de ${a.cardio.replace('min', 'minutos')}.` : `Faça ${a.series} séries de ${a.reps} repetições, com ${a.descanso} segundos de descanso.`].filter(Boolean);
+      const br = sy.getVoices().find(v => /pt[-_]BR/i.test(v.lang));
+      partes.forEach((x, k) => { const u = new SpeechSynthesisUtterance(x); u.lang = 'pt-BR'; if (br) u.voice = br; u.rate = .95; if (k === partes.length - 1) u.onend = para; sy.speak(u); });
+      bo.textContent = 'Parar a voz';
+    };
+  }
+
+  /* contador de séries e descanso */
+  if (!a.cardio) {
+    const bs = $('#serie'), av = $('#aviso'), bolas = document.querySelectorAll('.bolas i'); let feitas = 0, rel = null;
+    const rotulo = () => bs.textContent = feitas < a.series ? `Terminei a ${feitas + 1}ª série` : 'Começar de novo';
+    bs.onclick = () => {
+      clearInterval(rel);
+      if (feitas >= a.series) { feitas = 0; bolas.forEach(b => b.classList.remove('f')); av.textContent = ''; return rotulo(); }
+      bolas[feitas++].classList.add('f'); rotulo();
+      if (feitas >= a.series) { av.textContent = 'Boa! Você terminou este aparelho.'; return; }
+      const fim = Date.now() + a.descanso * 1000;
+      const tic = () => { const s = Math.ceil((fim - Date.now()) / 1000);
+        if (s <= 0) { clearInterval(rel); av.textContent = `Descanso acabou. Vamos para a ${feitas + 1}ª série!`; navigator.vibrate && navigator.vibrate([200, 100, 200]); return; }
+        av.innerHTML = `Descanse: <b>${Math.floor(s / 60)}:${p2(s % 60)}</b>`; };
+      tic(); rel = setInterval(tic, 250);
+    };
+  }
+}
+</script>
+</body>
+</html>
